@@ -1,0 +1,17 @@
+services:
+  diretorio:
+    build: .
+    container_name: pbs-loader-diretorio
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8787"
+      TRUST_PROXY: "true"
+      TTL_SECONDS: "120"
+      MAX_PER_IP: "4"
+      BLOCKLIST_FILE: "/data/banidos.txt"
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-}"
+    volumes:
+      - ./data:/data

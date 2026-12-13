@@ -1,0 +1,21 @@
+[Unit]
+Description=PBSU Loader - Diretorio Publico de Servidores Multiplayer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/pbs-loader-diretorio
+EnvironmentFile=-/opt/pbs-loader-diretorio/.env
+ExecStart=/usr/bin/node /opt/pbs-loader-diretorio/dist/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/pbs-loader-diretorio/data
+
+[Install]
+WantedBy=multi-user.target
